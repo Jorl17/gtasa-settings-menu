@@ -1,0 +1,9 @@
+*.asi
+*.exe
+*.dll
+*.o
+*.log
+*.prev.log
+out/
+__pycache__/
+sleekconfig.h
