@@ -1,14 +1,14 @@
 # Settings Menu
 
-A page in the F10 menu of SleekConfig with the settings of our add-ons.
+A page in the F10 menu of [SleekConfig](https://github.com/pedrolecio/SleekConfig) with the settings of our add-ons.
 
 An add-on for GTA San Andreas. It is part of [my custom GTA San Andreas mod set](https://github.com/Jorl17/gtasa-mods), the way in which I play the game. That repository lists all the parts.
 
 ## What you need
 
 - GTA San Andreas **1.0 US** (`gta_sa.exe`). Other versions have other addresses, and Steam and Rockstar copies must be downgraded first.
-- [Mod Loader](https://github.com/thelink2012/modloader) and an ASI loader.
-- SleekConfig 1.1.0. Its header `sleekconfig.h` comes with it and is not in this repository. Put it next to `settings_menu.c` to build.
+- [Mod Loader](https://github.com/thelink2012/modloader) and an [ASI loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader).
+- [SleekConfig](https://github.com/pedrolecio/SleekConfig) 1.1.0. Its header `sleekconfig.h` comes with it and is not in this repository. Put it next to `settings_menu.c` to build.
 - Each add-on whose settings should be on the page.
 
 ## Install
@@ -29,13 +29,13 @@ AppRecipes.Menu.asi 1.6.0: an "App Recipes" page in the SleekConfig menu (F10) o
 Each setting on the page is stored in the ini file of the plugin it belongs to, and that file is the only copy we use.
 When the player changes a setting, we write it to the ini and call AppRecipes_ReadSettings in that plugin. When an ini
 changes in another way, for example with the saturation key of HDR Output, we show the new value on the page.
-Weapons on Straps has no AppRecipes_ReadSettings, but it reads its ini again within a second of a change.
+[Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html) has no AppRecipes_ReadSettings, but it reads its ini again within a second of a change.
 SleekConfig can also save the page in a file of its own. We ignore the values it loads from that file at the start.
 
-The choice of bullets is in AppRecipes.Menu.ini. We apply it by writing one byte in Jolt Physics and one in BulletWorks,
+The choice of bullets is in AppRecipes.Menu.ini. We apply it by writing one byte in [Jolt Physics](https://www.patreon.com/MrRealistic/posts/gta-trilogy-jolt-173433395) and one in [BulletWorks](https://libertycity.net/files/gta-san-andreas/246194-bulletworks-shooting-enhancements.html),
 and only when both are the builds we know.
 
-Dynamic Locomotion reads its ini only when the game starts. We write each new value into its settings in memory too, and
+[Dynamic Locomotion](https://www.patreon.com/c/MrRealistic) reads its ini only when the game starts. We write each new value into its settings in memory too, and
 call the function in it that copies them to the running animation. We do this only in the build we know.
 
 AppRecipes.Menu.log, next to the .asi, contains the settings we added and each change.
