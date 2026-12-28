@@ -45,13 +45,13 @@ The page contains settings for:
 
 ## How it works
 
-**One copy of each setting.** Each setting stays in the settings file of its own add-on. When you change one on the page, we write it to that file and call the function `AppRecipes_ReadSettings` of the add-on, which reads the file again. When a file changes in another way, for example with the saturation key of [HDR Output](https://github.com/Jorl17/gtasa-hdr-output), the page shows the new value. [SleekConfig](https://github.com/pedrolecio/SleekConfig) can save the page in a file of its own too, and we ignore the values from there.
+**One copy of each setting.** Each setting stays in the settings file of the add-on. When you change one on the page, we write it to that file and call the function `AppRecipes_ReadSettings` of the add-on, which reads the file again. When a file changes in another way, for example with the saturation key of [HDR Output](https://github.com/Jorl17/gtasa-hdr-output), the page shows the new value. [SleekConfig](https://github.com/pedrolecio/SleekConfig) can also save the page in another file, and we ignore the values from there.
 
-**[Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html)** does not have this function, but it reads its settings again within a second after a change.
+**[Weapons on Straps](https://libertycity.net/files/gta-san-andreas/250956-weapons-on-straps-and-in-holster-on-cj.html)** does not have this function, but the settings are read again within a second after a change.
 
 **Bullets.** We apply this choice by changing one byte in [Jolt Physics](https://www.patreon.com/MrRealistic/posts/gta-trilogy-jolt-173433395) and one in [BulletWorks](https://libertycity.net/files/gta-san-andreas/246194-bulletworks-shooting-enhancements.html), in memory. The setting appears only when both are the builds that we know.
 
-**[Dynamic Locomotion](https://www.patreon.com/c/MrRealistic)** reads its settings only when the game starts. We also write each new value into its memory and call its own function that applies the settings. We do this only in the build that we know.
+**[Dynamic Locomotion](https://www.patreon.com/c/MrRealistic)** reads the settings only when the game starts. We also write each new value into memory and call the function of the mod that applies the settings. We do this only in the build that we know.
 
 ### Addresses in gta_sa.exe 1.0 US
 
@@ -79,7 +79,7 @@ Put the `bin` folder of [llvm-mingw](https://github.com/mstorsjo/llvm-mingw) in 
 
 `build.sh` builds only the add-on, and needs `sleekconfig.h`, see above.
 
-`test_settings_menu.c` cannot run from this repository alone. It needs a folder with the following files, which are not here:
+`test_settings_menu.c` cannot run from this repository alone. You need a folder with the following files, which are not here:
 
 - `SleekConfig.asi`, a DLL that you build from the settings code of [SleekConfig](https://github.com/pedrolecio/SleekConfig) and that exports a function `Tick`,
 - your own `DynamicLocomotion.asi`,
